@@ -225,6 +225,8 @@ Nunca versionar `backend/.env`, tokens, senhas, chaves privadas ou credenciais d
 
 ## Segurança e observações
 
+> **Configuração segura:** copie `backend/.env.example` para `backend/.env` e preencha os valores apenas localmente (ou no painel do provedor de hospedagem). Arquivos `.env*` reais são ignorados pelo Git e **nunca** devem ser commitados; o `.env.example` versionado contém somente nomes de variáveis e valores fictícios de desenvolvimento.
+
 - O backend aplica autenticação JWT, autorização por papéis, validação de payloads e limitação global de requisições.
 - Dados financeiros e custos devem permanecer restritos às permissões definidas no backend.
 - Webhooks e integrações externas exigem configuração de segredos e validação própria.
