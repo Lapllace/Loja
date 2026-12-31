@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DeliveryStatus } from '@prisma/client';
+import { createHmac, timingSafeEqual } from 'crypto';
 
 export interface DeliveryProviderResult {
   externalDeliveryId: string | null;
@@ -791,9 +792,7 @@ export class NinetyNineService {
     const bodyText = Buffer.isBuffer(rawBody)
       ? rawBody.toString('utf8')
       : String(rawBody ?? '');
-    const crypto = require('crypto');
-    const expected = crypto
-      .createHmac('sha256', secret)
+    const expected = createHmac('sha256', secret)
       .update(bodyText)
       .digest('hex');
 
@@ -801,11 +800,11 @@ export class NinetyNineService {
       const providedString = Array.isArray(provided)
         ? provided[0]
         : String(provided);
-      return crypto.timingSafeEqual(
+      return timingSafeEqual(
         Buffer.from(expected),
         Buffer.from(providedString.trim()),
       );
-    } catch (error) {
+    } catch {
       return false;
     }
   }

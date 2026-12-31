@@ -1,5 +1,6 @@
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { createHmac, timingSafeEqual } from 'crypto';
 
 export interface DeliveryProviderResult {
   externalDeliveryId: string | null;
@@ -49,7 +50,7 @@ export class UberDirectService {
   }
 
   async quoteDelivery(
-    payload: Record<string, unknown>,
+    _payload: Record<string, unknown>,
   ): Promise<DeliveryProviderResult> {
     this.ensureConfigured();
     throw new ServiceUnavailableException(
@@ -58,7 +59,7 @@ export class UberDirectService {
   }
 
   async createDelivery(
-    payload: Record<string, unknown>,
+    _payload: Record<string, unknown>,
   ): Promise<DeliveryProviderResult> {
     this.ensureConfigured();
     throw new ServiceUnavailableException(
@@ -67,7 +68,7 @@ export class UberDirectService {
   }
 
   async getDeliveryStatus(
-    externalDeliveryId: string,
+    _externalDeliveryId: string,
   ): Promise<{ externalDeliveryId: string | null }> {
     this.ensureConfigured();
     throw new ServiceUnavailableException(
@@ -97,12 +98,10 @@ export class UberDirectService {
     const bodyText = Buffer.isBuffer(rawBody)
       ? rawBody.toString('utf8')
       : String(rawBody ?? '');
-    const crypto = require('crypto');
-    const expected = crypto
-      .createHmac('sha256', secret)
+    const expected = createHmac('sha256', secret)
       .update(bodyText)
       .digest('hex');
-    return crypto.timingSafeEqual(
+    return timingSafeEqual(
       Buffer.from(expected),
       Buffer.from(String(provided).trim()),
     );
