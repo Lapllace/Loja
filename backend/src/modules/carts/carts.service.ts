@@ -87,7 +87,7 @@ export class CartsService {
         if (
           err instanceof Prisma.PrismaClientKnownRequestError &&
           err.code === 'P2002'
-      ) {
+        ) {
           throw new ConflictException('Cart item already exists');
         }
         throw err;
@@ -107,7 +107,8 @@ export class CartsService {
       where: { id: productId },
     });
     if (!product) throw new NotFoundException('Product not found');
-    if (!product.active) throw new BadRequestException('Product is not active');
+    if (!product.active)
+      throw new BadRequestException('Product is not active');
     if (quantity > product.stock)
       throw new BadRequestException('Insufficient stock');
 

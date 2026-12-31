@@ -60,7 +60,10 @@ export class CartsController {
 
   @Delete('items/:productId')
   @UseGuards(JwtAuthGuard)
-  removeItem(@Req() req: AuthenticatedRequest, @Param('productId') productId: string) {
+  removeItem(
+    @Req() req: AuthenticatedRequest,
+    @Param('productId') productId: string,
+  ) {
     const userId = req.user?.id;
     return this.cartsService.removeItem(userId, productId);
   }
