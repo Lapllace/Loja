@@ -160,27 +160,27 @@ export async function StorefrontHome() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border/60 bg-[linear-gradient(180deg,#ffffff_0%,#f3f7ff_55%,#eef4ff_100%)]">
+      <section className="relative overflow-hidden border-b border-border/60 bg-[linear-gradient(180deg,#ffffff_0%,#f4f8f1_55%,#eef4ec_100%)]">
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
           <div className="absolute -right-24 -top-24 size-[28rem] rounded-full bg-accent-bright/10 blur-3xl" />
           <div className="absolute -left-32 bottom-0 size-[24rem] rounded-full bg-accent/10 blur-3xl" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(29,78,216,0.10)_1px,transparent_0)] opacity-60 [background-size:22px_22px]" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(11,107,69,0.10)_1px,transparent_0)] opacity-60 [background-size:22px_22px]" />
         </div>
 
         <div className="container-custom relative grid items-center gap-10 py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-20">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/15 bg-white/80 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-accent shadow-sm backdrop-blur">
               <span className="size-1.5 rounded-full bg-accent-bright" aria-hidden="true" />
-              Curadoria Gil Imports
+              Lojas de Feira de Santana
             </span>
 
             <h1 className="mt-5 max-w-2xl text-4xl font-bold leading-[1.05] text-foreground sm:text-5xl lg:text-6xl">
-              Tecnologia e estilo para o seu dia a dia.
+              Precisa de algo? Mas Feira tem!
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Acessórios para celular, fones, caixas de som, smartwatches, garrafas térmicas
-              e perfumes árabes — selecionados para você comprar com confiança.
+              Roupas, acessórios, eletrônicos e muito mais das lojas da cidade —
+              num lugar só, com entrega na cidade ou retirada na loja.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -320,14 +320,14 @@ export async function StorefrontHome() {
 
             <div className="relative mx-auto max-w-2xl text-center">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-bright">
-                Gil Imports
+                MasFeiraTem
               </p>
               <h2 className="mt-3 text-2xl font-bold md:text-3xl">
                 Pronto para encontrar o seu próximo favorito?
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/70 md:text-base">
-                Explore o catálogo completo e descubra produtos importados selecionados
-                para o seu dia a dia.
+                Explore o catálogo completo das lojas de Feira de Santana e compre
+                de quem é daqui.
               </p>
               <Link
                 href="/loja/produtos"

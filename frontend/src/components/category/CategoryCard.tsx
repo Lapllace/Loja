@@ -28,7 +28,7 @@ export function CategoryCard({ category }: CategoryCardProps) {
           </>
         ) : (
           <>
-            <div className="absolute inset-0 bg-[linear-gradient(135deg,#0a1f44_0%,#123a7a_55%,#1d4ed8_100%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(135deg,#0b3d2e_0%,#0e5c3f_55%,#0b6b45_100%)]" />
             <div
               className="absolute -right-6 -top-6 size-24 rounded-full border border-white/15"
               aria-hidden="true"
