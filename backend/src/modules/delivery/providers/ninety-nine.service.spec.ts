@@ -2,8 +2,6 @@ import { Test, TestingModule } from '@nestjs/testing';
 import {
   ServiceUnavailableException,
   BadRequestException,
-  NotFoundException,
-  ForbiddenException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import {

@@ -20,7 +20,6 @@ import { UpdateDeliveryDto } from './dto/update-delivery.dto';
 import { UberDirectService } from './providers/uber-direct.service';
 import {
   NinetyNineService,
-  DeliveryProviderResult,
 } from './providers/ninety-nine.service';
 
 export interface DeliveryAddress {
