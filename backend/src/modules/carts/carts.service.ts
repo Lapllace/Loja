@@ -4,6 +4,7 @@ import {
   BadRequestException,
   ConflictException,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { AddCartItemDto } from './dto/add-cart-item.dto';
 import { UpdateCartItemDto } from './dto/update-cart-item.dto';
@@ -82,8 +83,11 @@ export class CartsService {
         return await tx.cartItem.create({
           data: { cartId: cart.id, userId, productId, quantity },
         });
-      } catch (err: any) {
-        if (err.code === 'P2002') {
+      } catch (err) {
+        if (
+          err instanceof Prisma.PrismaClientKnownRequestError &&
+          err.code === 'P2002'
+      ) {
           throw new ConflictException('Cart item already exists');
         }
         throw err;

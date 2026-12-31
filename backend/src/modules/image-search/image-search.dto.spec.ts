@@ -10,7 +10,10 @@ import {
  * Valida as regras dos DTOs usando o mesmo `class-validator` que o
  * `ValidationPipe` global aplica em runtime (whitelist + transform).
  */
-async function errorsFor(cls: any, payload: Record<string, unknown>) {
+async function errorsFor(
+  cls: new (...args: never[]) => object,
+  payload: Record<string, unknown>,
+) {
   const instance = plainToInstance(cls, payload);
   return validate(instance as object);
 }

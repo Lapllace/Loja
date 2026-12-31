@@ -11,6 +11,7 @@ import {
   OrderStatus,
   PaymentMethod,
   PaymentSource,
+  Payment,
   PaymentStatus,
   Prisma,
   StockMovementType,
@@ -20,6 +21,30 @@ import { PrismaService } from '../../database/prisma.service';
 import { CreatePaymentDto } from './dto/create-payment.dto';
 import { UpdatePaymentDto } from './dto/update-payment.dto';
 import { PagBankService } from './pagbank.service';
+import { AuthenticatedUser } from '../../common/types/authenticated-request';
+
+type WebhookField = string | number | undefined;
+
+interface PagBankWebhookPayload {
+  status?: WebhookField;
+  current_status?: WebhookField;
+  event?: WebhookField;
+  reference_id?: WebhookField;
+  referenceId?: WebhookField;
+  id?: WebhookField;
+  transaction_id?: WebhookField;
+  transactionId?: WebhookField;
+  data?: {
+    status?: WebhookField;
+    current_status?: WebhookField;
+    reference_id?: WebhookField;
+    referenceId?: WebhookField;
+    reference?: { id?: WebhookField };
+    id?: WebhookField;
+    transaction_id?: WebhookField;
+    transactionId?: WebhookField;
+  };
+}
 
 @Injectable()
 export class PaymentsService {
@@ -28,8 +53,8 @@ export class PaymentsService {
     private readonly pagBankService: PagBankService,
   ) {}
 
-  private serializePayment(payment: any) {
-    const amountValue = payment?.amount == null ? '0' : typeof payment.amount === 'string' ? payment.amount : payment.amount.toString();
+  private serializePayment(payment: Payment) {
+    const amountValue = payment.amount.toString();
 
     return {
       id: payment.id,
@@ -46,7 +71,10 @@ export class PaymentsService {
     };
   }
 
-  private async ensureOrderOwnedByUser(orderId: string, user: any) {
+  private async ensureOrderOwnedByUser(
+    orderId: string,
+    user: AuthenticatedUser,
+  ) {
     const order = await this.prisma.order.findUnique({
       where: { id: orderId },
       include: { user: true },
@@ -299,7 +327,7 @@ export class PaymentsService {
     });
   }
 
-  async create(user: any, data: CreatePaymentDto) {
+  async create(user: AuthenticatedUser, data: CreatePaymentDto) {
     const order = await this.ensureOrderOwnedByUser(data.orderId, user);
 
     if (user.role !== UserRole.CUSTOMER) {
@@ -390,7 +418,7 @@ export class PaymentsService {
         pixCopyPaste: pagbankCheckout.pixCopyPaste,
         expiresAt: pagbankCheckout.expiresAt,
       };
-    } catch (error: any) {
+    } catch (error) {
       // On PagBank failure, compensate stock (order items were already decremented)
       await this.prisma.$transaction(async (tx) => {
         await this.applyPaymentStatusChange(
@@ -408,7 +436,7 @@ export class PaymentsService {
     }
   }
 
-  async findAll(user: any) {
+  async findAll(user: AuthenticatedUser) {
     const where = user.role === UserRole.CUSTOMER ? { order: { userId: user.id } } : undefined;
 
     const payments = await this.prisma.payment.findMany({
@@ -417,10 +445,10 @@ export class PaymentsService {
       include: { order: true },
     });
 
-    return payments.map((payment: any) => this.serializePayment(payment));
+    return payments.map((payment) => this.serializePayment(payment));
   }
 
-  async findOne(user: any, id: string) {
+  async findOne(user: AuthenticatedUser, id: string) {
     const payment = await this.prisma.payment.findUnique({
       where: { id },
       include: { order: true },
@@ -437,7 +465,7 @@ export class PaymentsService {
     return this.serializePayment(payment);
   }
 
-  async update(user: any, id: string, data: UpdatePaymentDto) {
+  async update(user: AuthenticatedUser, id: string, data: UpdatePaymentDto) {
     if (user.role !== UserRole.ADMIN && user.role !== UserRole.OWNER) {
       throw new ForbiddenException('Only ADMIN or OWNER can update payment status');
     }
@@ -456,21 +484,30 @@ export class PaymentsService {
       return tx.payment.findUnique({ where: { id } });
     });
 
+    if (!updated) {
+      throw new NotFoundException('Payment not found');
+    }
+
     return this.serializePayment(updated);
   }
 
-  async remove(user: any, id: string) {
+  async remove(user: AuthenticatedUser, id: string) {
     void user;
     void id;
     throw new ForbiddenException('Payments are historical records and cannot be deleted.');
   }
 
-  async handlePagBankWebhook(rawBody: unknown, headers?: Record<string, any>) {
+  async handlePagBankWebhook(
+    rawBody: unknown,
+    headers?: Record<string, string | string[] | undefined>,
+  ) {
     const payloadText = Buffer.isBuffer(rawBody) ? rawBody.toString('utf8') : typeof rawBody === 'string' ? rawBody : JSON.stringify(rawBody ?? {});
-    let webhook: any;
+    let webhook: PagBankWebhookPayload;
 
     try {
-      webhook = payloadText ? JSON.parse(payloadText) : {};
+      webhook = payloadText
+        ? (JSON.parse(payloadText) as PagBankWebhookPayload)
+        : {};
     } catch {
       throw new BadRequestException('Invalid webhook payload');
     }

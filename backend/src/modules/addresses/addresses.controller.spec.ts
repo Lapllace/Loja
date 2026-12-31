@@ -2,6 +2,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { AddressesController } from './addresses.controller';
 import { AddressesService } from './addresses.service';
 import { AddressType } from '@prisma/client';
+import { AuthenticatedRequest } from '../../common/types/authenticated-request';
 
 const userId = 'user-123';
 const addressId = 'address-123';
@@ -53,7 +54,7 @@ describe('AddressesController', () => {
   it('should list own addresses', async () => {
     addressesServiceMock.findAll.mockResolvedValue([addressMock]);
 
-    const result = await controller.findAll(req as any);
+    const result = await controller.findAll(req as unknown as AuthenticatedRequest);
 
     expect(addressesServiceMock.findAll).toHaveBeenCalledWith(userId);
     expect(result).toEqual([addressMock]);
@@ -62,7 +63,7 @@ describe('AddressesController', () => {
   it('should get own address by id', async () => {
     addressesServiceMock.findOne.mockResolvedValue(addressMock);
 
-    const result = await controller.findOne(req as any, addressId);
+    const result = await controller.findOne(req as unknown as AuthenticatedRequest, addressId);
 
     expect(addressesServiceMock.findOne).toHaveBeenCalledWith(
       userId,
@@ -74,7 +75,7 @@ describe('AddressesController', () => {
   it('should create address using auth user id', async () => {
     addressesServiceMock.create.mockResolvedValue(addressMock);
 
-    const result = await controller.create(req as any, {
+    const result = await controller.create(req as unknown as AuthenticatedRequest, {
       recipient: 'John Doe',
       zipcode: '01001-000',
       street: 'Rua A',
@@ -94,7 +95,7 @@ describe('AddressesController', () => {
   it('should update own address', async () => {
     addressesServiceMock.update.mockResolvedValue(addressMock);
 
-    const result = await controller.update(req as any, addressId, {
+    const result = await controller.update(req as unknown as AuthenticatedRequest, addressId, {
       city: 'Rio de Janeiro',
     });
 
@@ -109,7 +110,7 @@ describe('AddressesController', () => {
   it('should delete own address', async () => {
     addressesServiceMock.remove.mockResolvedValue({ id: addressId });
 
-    const result = await controller.remove(req as any, addressId);
+    const result = await controller.remove(req as unknown as AuthenticatedRequest, addressId);
 
     expect(addressesServiceMock.remove).toHaveBeenCalledWith(userId, addressId);
     expect(result).toEqual({ id: addressId });
@@ -118,7 +119,7 @@ describe('AddressesController', () => {
   it('should set default address', async () => {
     addressesServiceMock.setDefault.mockResolvedValue(addressMock);
 
-    const result = await controller.setDefault(req as any, addressId);
+    const result = await controller.setDefault(req as unknown as AuthenticatedRequest, addressId);
 
     expect(addressesServiceMock.setDefault).toHaveBeenCalledWith(
       userId,

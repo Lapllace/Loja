@@ -6,6 +6,7 @@ import {
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { writeFile } from 'fs/promises';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { CreateProductImageDto } from './dto/create-product-image.dto';
 import { UpdateProductImageDto } from './dto/update-product-image.dto';
@@ -201,7 +202,7 @@ export class UploadsService {
       throw new NotFoundException('Image not found');
     }
 
-    const updateData: any = {};
+    const updateData: Prisma.ProductImageUpdateInput = {};
     if (data.url !== undefined) updateData.url = data.url;
     if (data.alt !== undefined) updateData.alt = data.alt;
     if (data.position !== undefined) updateData.position = data.position;

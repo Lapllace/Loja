@@ -331,7 +331,7 @@ export class NinetyNineService {
         throw new Error(`API request failed: ${response.status}`);
       }
 
-      return await response.json();
+      return (await response.json()) as T;
     } catch (error) {
       this.logger.error(
         `99minutos API request failed: ${method} ${url}`,

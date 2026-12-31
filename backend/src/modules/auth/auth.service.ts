@@ -4,6 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { UserStatus } from '@prisma/client';
 import { UsersService } from '../users/users.service';
 import { OAuth2Client } from 'google-auth-library';
+import { AuthenticatedUser } from '../../common/types/authenticated-request';
 
 @Injectable()
 export class AuthService {
@@ -29,7 +30,7 @@ export class AuthService {
     return this.googleClient;
   }
 
-  async login(user: any) {
+  async login(user: AuthenticatedUser) {
     const payload = { sub: user.id, email: user.email, role: user.role };
     const token = this.jwtService.sign(payload);
     return { accessToken: token, user };

@@ -3,6 +3,7 @@ import {
   ConflictException,
   NotFoundException,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { CreateBrandDto } from './dto/create-brand.dto';
 import { UpdateBrandDto } from './dto/update-brand.dto';
@@ -35,8 +36,11 @@ export class BrandsService {
         },
       });
       return brand;
-    } catch (err: any) {
-      if (err.code === 'P2002') {
+    } catch (err) {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
         throw new ConflictException('Brand name or slug already in use');
       }
       throw err;
@@ -82,7 +86,7 @@ export class BrandsService {
   }
 
   async update(id: string, data: UpdateBrandDto) {
-    const updateData: any = {};
+    const updateData: Prisma.BrandUpdateInput = {};
     if (data.name !== undefined) updateData.name = data.name;
     if (data.slug !== undefined) updateData.slug = data.slug;
     if (data.description !== undefined)
@@ -108,11 +112,17 @@ export class BrandsService {
         },
       });
       return brand;
-    } catch (err: any) {
-      if (err.code === 'P2025') {
+    } catch (err) {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2025'
+      ) {
         throw new NotFoundException('Brand not found');
       }
-      if (err.code === 'P2002') {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
         throw new ConflictException('Brand name or slug already in use');
       }
       throw err;

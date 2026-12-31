@@ -14,6 +14,7 @@ import { AddressesService } from './addresses.service';
 import { CreateAddressDto } from './dto/create-address.dto';
 import { UpdateAddressDto } from './dto/update-address.dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { AuthenticatedRequest } from '../../common/types/authenticated-request';
 
 @Controller('addresses')
 export class AddressesController {
@@ -21,20 +22,20 @@ export class AddressesController {
 
   @Get()
   @UseGuards(JwtAuthGuard)
-  async findAll(@Req() req: any) {
+  async findAll(@Req() req: AuthenticatedRequest) {
     return this.addressesService.findAll(req.user.id);
   }
 
   @Get(':id')
   @UseGuards(JwtAuthGuard)
-  async findOne(@Req() req: any, @Param('id') id: string) {
+  async findOne(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.addressesService.findOne(req.user.id, id);
   }
 
   @Post()
   @UseGuards(JwtAuthGuard)
   async create(
-    @Req() req: any,
+    @Req() req: AuthenticatedRequest,
     @Body(
       new ValidationPipe({
         transform: true,
@@ -49,14 +50,14 @@ export class AddressesController {
 
   @Patch(':id/default')
   @UseGuards(JwtAuthGuard)
-  async setDefault(@Req() req: any, @Param('id') id: string) {
+  async setDefault(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.addressesService.setDefault(req.user.id, id);
   }
 
   @Patch(':id')
   @UseGuards(JwtAuthGuard)
   async update(
-    @Req() req: any,
+    @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
     @Body(
       new ValidationPipe({
@@ -72,7 +73,7 @@ export class AddressesController {
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard)
-  async remove(@Req() req: any, @Param('id') id: string) {
+  async remove(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.addressesService.remove(req.user.id, id);
   }
 }

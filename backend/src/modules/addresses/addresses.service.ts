@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../database/prisma.service';
 import { CreateAddressDto } from './dto/create-address.dto';
 import { UpdateAddressDto } from './dto/update-address.dto';
-import { AddressType } from '@prisma/client';
+import { AddressType, Prisma } from '@prisma/client';
 
 @Injectable()
 export class AddressesService {
@@ -108,7 +108,7 @@ export class AddressesService {
         data.type !== undefined &&
         data.type !== current.type);
 
-    const updateData: any = {};
+    const updateData: Prisma.AddressUpdateInput = {};
     if (data.nickname !== undefined) updateData.nickname = data.nickname;
     if (data.recipient !== undefined) updateData.recipient = data.recipient;
     if (data.zipcode !== undefined)

@@ -15,6 +15,7 @@ import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 import { GoogleAuthDto } from './dto/google-auth.dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { AuthenticatedRequest } from '../../common/types/authenticated-request';
 import { RecaptchaGuard } from '../../common/guards/recaptcha.guard';
 import { RecaptchaAction } from '../../common/decorators/recaptcha-action.decorator';
 import { UserStatus } from '@prisma/client';
@@ -64,7 +65,7 @@ export class AuthController {
 
   @Get('me')
   @UseGuards(JwtAuthGuard)
-  async me(@Request() req) {
+  async me(@Request() req: AuthenticatedRequest) {
     // O usuário já é validado pelo JwtAuthGuard e está em req.user
     // JwtStrategy já usa UsersService.findOne que não retorna passwordHash
     return req.user;

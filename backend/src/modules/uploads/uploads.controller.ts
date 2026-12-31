@@ -30,9 +30,9 @@ export class UploadsController {
   ) {
     // disallowed fields
     if (
-      Object.prototype.hasOwnProperty.call(body as any, 'id') ||
-      Object.prototype.hasOwnProperty.call(body as any, 'productId') ||
-      Object.prototype.hasOwnProperty.call(body as any, 'createdAt')
+      Object.prototype.hasOwnProperty.call(body, 'id') ||
+      Object.prototype.hasOwnProperty.call(body, 'productId') ||
+      Object.prototype.hasOwnProperty.call(body, 'createdAt')
     ) {
       throw new BadRequestException(
         'id, productId and createdAt cannot be provided',
@@ -55,9 +55,9 @@ export class UploadsController {
     @Body() body: UpdateProductImageDto,
   ) {
     if (
-      Object.prototype.hasOwnProperty.call(body as any, 'id') ||
-      Object.prototype.hasOwnProperty.call(body as any, 'productId') ||
-      Object.prototype.hasOwnProperty.call(body as any, 'createdAt')
+      Object.prototype.hasOwnProperty.call(body, 'id') ||
+      Object.prototype.hasOwnProperty.call(body, 'productId') ||
+      Object.prototype.hasOwnProperty.call(body, 'createdAt')
     ) {
       throw new BadRequestException(
         'id, productId and createdAt cannot be provided',

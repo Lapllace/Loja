@@ -6,6 +6,7 @@ import { UnauthorizedException, ForbiddenException } from '@nestjs/common';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { RecaptchaGuard } from '../../common/guards/recaptcha.guard';
 import { UserStatus, UserRole } from '@prisma/client';
+import { AuthenticatedRequest } from '../../common/types/authenticated-request';
 
 describe('AuthController', () => {
   let controller: AuthController;
@@ -159,14 +160,14 @@ describe('AuthController', () => {
   describe('me', () => {
     it('should return user data from request', async () => {
       const req = { user: mockUser };
-      const result = await controller.me(req as any);
+      const result = await controller.me(req as unknown as AuthenticatedRequest);
 
       expect(result).toEqual(mockUser);
     });
 
     it('should not include passwordHash in user data', async () => {
       const req = { user: mockUser };
-      const result = await controller.me(req as any);
+      const result = await controller.me(req as unknown as AuthenticatedRequest);
 
       expect(result).not.toHaveProperty('passwordHash');
     });

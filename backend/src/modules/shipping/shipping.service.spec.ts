@@ -1,6 +1,11 @@
 import { ConfigService } from '@nestjs/config';
 import { ShippingService } from './shipping.service';
 import { PrismaService } from '../../database/prisma.service';
+import { ShippingOption } from './types';
+
+type ShippingServiceInternals = {
+  fetchSuperfreteOptions: () => Promise<ShippingOption[]>;
+};
 
 describe('ShippingService', () => {
   const prismaMock = {
@@ -23,7 +28,10 @@ describe('ShippingService', () => {
   });
 
   it('uses valid SuperFrete options and marks their source', async () => {
-    jest.spyOn(service as any, 'fetchSuperfreteOptions').mockResolvedValue([
+    jest.spyOn(
+      service as unknown as ShippingServiceInternals,
+      'fetchSuperfreteOptions',
+    ).mockResolvedValue([
       { id: 'sf-express', name: 'Expressa', price: 20, deliveryDays: 2 },
     ]);
 
@@ -38,7 +46,10 @@ describe('ShippingService', () => {
   });
 
   it('uses regional fallback when SuperFrete throws', async () => {
-    jest.spyOn(service as any, 'fetchSuperfreteOptions').mockRejectedValue(new Error('offline'));
+    jest.spyOn(
+      service as unknown as ShippingServiceInternals,
+      'fetchSuperfreteOptions',
+    ).mockRejectedValue(new Error('offline'));
 
     const quote = await service.calculate({
       zipcode: '01001000',
@@ -52,7 +63,10 @@ describe('ShippingService', () => {
   });
 
   it('treats an HTTP 200 response with no usable options as a fallback failure', async () => {
-    jest.spyOn(service as any, 'fetchSuperfreteOptions').mockResolvedValue([]);
+    jest.spyOn(
+      service as unknown as ShippingServiceInternals,
+      'fetchSuperfreteOptions',
+    ).mockResolvedValue([]);
 
     const quote = await service.calculate({
       zipcode: '44010000',
