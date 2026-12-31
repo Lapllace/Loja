@@ -50,7 +50,8 @@ export class AuthService {
     // Sem a variável não há como validar a audiência (`aud`) do token: o que
     // impediria um ID token emitido para outro app de ser aceito aqui.
     const clientId =
-      this.config.get<string>('GOOGLE_CLIENT_ID') ?? process.env.GOOGLE_CLIENT_ID;
+      this.config.get<string>('GOOGLE_CLIENT_ID') ??
+      process.env.GOOGLE_CLIENT_ID;
     if (!clientId) {
       throw new UnauthorizedException('Google authentication is not configured');
     }
@@ -92,10 +93,15 @@ export class AuthService {
     if (existingUser) {
       this.assertNotBlocked(existingUser.status);
 
-      const linked = await this.usersService.linkGoogleAccount(existingUser.id, googleId);
+      const linked = await this.usersService.linkGoogleAccount(
+        existingUser.id,
+        googleId,
+      );
       if (!linked) {
         // A conta tem outro Google vinculado: não sobrescrevemos o vínculo.
-        throw new UnauthorizedException('Esta conta já está vinculada a outra conta Google');
+        throw new UnauthorizedException(
+          'Esta conta já está vinculada a outra conta Google',
+        );
       }
 
       // Relê para devolver o usuário com o vínculo já persistido.
