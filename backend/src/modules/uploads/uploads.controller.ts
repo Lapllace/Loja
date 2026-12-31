@@ -24,15 +24,15 @@ export class UploadsController {
   @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
-  async create(
+  create(
     @Param('productId') productId: string,
     @Body() body: CreateProductImageDto,
   ) {
     // disallowed fields
     if (
-      Object.prototype.hasOwnProperty.call(body as any, 'id') ||
-      Object.prototype.hasOwnProperty.call(body as any, 'productId') ||
-      Object.prototype.hasOwnProperty.call(body as any, 'createdAt')
+      Object.prototype.hasOwnProperty.call(body, 'id') ||
+      Object.prototype.hasOwnProperty.call(body, 'productId') ||
+      Object.prototype.hasOwnProperty.call(body, 'createdAt')
     ) {
       throw new BadRequestException(
         'id, productId and createdAt cannot be provided',
@@ -42,22 +42,22 @@ export class UploadsController {
   }
 
   @Get()
-  async findAll(@Param('productId') productId: string) {
+  findAll(@Param('productId') productId: string) {
     return this.uploadsService.findAll(productId);
   }
 
   @Patch(':imageId')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
-  async update(
+  update(
     @Param('productId') productId: string,
     @Param('imageId') imageId: string,
     @Body() body: UpdateProductImageDto,
   ) {
     if (
-      Object.prototype.hasOwnProperty.call(body as any, 'id') ||
-      Object.prototype.hasOwnProperty.call(body as any, 'productId') ||
-      Object.prototype.hasOwnProperty.call(body as any, 'createdAt')
+      Object.prototype.hasOwnProperty.call(body, 'id') ||
+      Object.prototype.hasOwnProperty.call(body, 'productId') ||
+      Object.prototype.hasOwnProperty.call(body, 'createdAt')
     ) {
       throw new BadRequestException(
         'id, productId and createdAt cannot be provided',
@@ -69,7 +69,7 @@ export class UploadsController {
   @Delete(':imageId')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
-  async remove(
+  remove(
     @Param('productId') productId: string,
     @Param('imageId') imageId: string,
   ) {

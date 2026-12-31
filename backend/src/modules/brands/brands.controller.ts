@@ -23,31 +23,31 @@ export class BrandsController {
   @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)
-  async create(@Body() body: CreateBrandDto) {
+  create(@Body() body: CreateBrandDto) {
     return this.brandsService.create(body);
   }
 
   @Get()
-  async findAll() {
+  findAll() {
     return this.brandsService.findAll();
   }
 
   @Get(':id')
-  async findOne(@Param('id') id: string) {
+  findOne(@Param('id') id: string) {
     return this.brandsService.findOne(id);
   }
 
   @Patch(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)
-  async update(@Param('id') id: string, @Body() body: UpdateBrandDto) {
+  update(@Param('id') id: string, @Body() body: UpdateBrandDto) {
     return this.brandsService.update(id, body);
   }
 
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)
-  async remove(@Param('id') id: string) {
+  remove(@Param('id') id: string) {
     return this.brandsService.remove(id);
   }
 }

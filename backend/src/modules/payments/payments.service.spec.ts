@@ -285,7 +285,7 @@ describe('PaymentsService', () => {
       transactionId: 'chk_999',
       order: { id: 'order-1' },
     });
-    prismaMock.$transaction.mockImplementation(async (cb: any) =>
+    prismaMock.$transaction.mockImplementation(async (cb: (tx: unknown) => unknown) =>
       cb({
         payment: {
           update: jest.fn().mockResolvedValue({}),
@@ -358,7 +358,7 @@ describe('PaymentsService', () => {
       stockMovement: { create: jest.fn().mockResolvedValue({}) },
       delivery: { updateMany: jest.fn().mockResolvedValue({ count: 0 }) },
     };
-    prismaMock.$transaction.mockImplementation(async (callback: any) => callback(tx));
+    prismaMock.$transaction.mockImplementation(async (callback: (tx: unknown) => unknown) => callback(tx));
 
     await expect(
       service.cancelOrRefundOrder('order-1', OrderStatus.CANCELLED),
@@ -402,7 +402,7 @@ describe('PaymentsService', () => {
       stockMovement: { create: jest.fn() },
       delivery: { updateMany: jest.fn() },
     };
-    prismaMock.$transaction.mockImplementation(async (callback: any) => callback(tx));
+    prismaMock.$transaction.mockImplementation(async (callback: (tx: unknown) => unknown) => callback(tx));
 
     await expect(
       service.cancelOrRefundOrder('order-1', OrderStatus.CANCELLED),

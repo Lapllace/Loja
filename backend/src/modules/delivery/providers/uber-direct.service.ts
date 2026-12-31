@@ -1,5 +1,6 @@
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { createHmac, timingSafeEqual } from 'crypto';
 
 export interface DeliveryProviderResult {
   externalDeliveryId: string | null;
@@ -48,27 +49,21 @@ export class UberDirectService {
     }
   }
 
-  async quoteDelivery(
-    payload: Record<string, unknown>,
-  ): Promise<DeliveryProviderResult> {
+  quoteDelivery(_payload: Record<string, unknown>): never {
     this.ensureConfigured();
     throw new ServiceUnavailableException(
       'Uber Direct quote flow is not enabled without the official current API contract and valid credentials.',
     );
   }
 
-  async createDelivery(
-    payload: Record<string, unknown>,
-  ): Promise<DeliveryProviderResult> {
+  createDelivery(_payload: Record<string, unknown>): never {
     this.ensureConfigured();
     throw new ServiceUnavailableException(
       'Uber Direct delivery creation is not enabled without the official current API contract and valid credentials.',
     );
   }
 
-  async getDeliveryStatus(
-    externalDeliveryId: string,
-  ): Promise<{ externalDeliveryId: string | null }> {
+  getDeliveryStatus(_externalDeliveryId: string): never {
     this.ensureConfigured();
     throw new ServiceUnavailableException(
       'Uber Direct status lookup is not enabled without the official current API contract and valid credentials.',
@@ -97,12 +92,10 @@ export class UberDirectService {
     const bodyText = Buffer.isBuffer(rawBody)
       ? rawBody.toString('utf8')
       : String(rawBody ?? '');
-    const crypto = require('crypto');
-    const expected = crypto
-      .createHmac('sha256', secret)
+    const expected = createHmac('sha256', secret)
       .update(bodyText)
       .digest('hex');
-    return crypto.timingSafeEqual(
+    return timingSafeEqual(
       Buffer.from(expected),
       Buffer.from(String(provided).trim()),
     );

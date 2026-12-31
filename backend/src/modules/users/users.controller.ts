@@ -13,11 +13,11 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
-import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { CreateUserAdminDto } from './dto/create-user-admin.dto';
 import { UpdateRoleStatusDto } from './dto/update-role-status.dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { AuthenticatedRequest } from '../../common/types/authenticated-request';
 import { RolesGuard } from '../../common/guards/roles.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
 import { UserRole } from '@prisma/client';
@@ -29,7 +29,7 @@ export class UsersController {
   @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)
-  async create(@Req() req: any, @Body() body: CreateUserAdminDto) {
+  async create(@Req() req: AuthenticatedRequest, @Body() body: CreateUserAdminDto) {
     const authUser = req.user;
     if (
       body.role &&
@@ -45,13 +45,13 @@ export class UsersController {
   @Get()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)
-  async findAll() {
+  findAll() {
     return this.usersService.findAll();
   }
 
   @Get(':id')
   @UseGuards(JwtAuthGuard)
-  async findOne(@Req() req: any, @Param('id') id: string) {
+  async findOne(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     const authUser = req.user;
     const target = await this.usersService.findOne(id);
     // CUSTOMER can only access own resource
@@ -70,7 +70,7 @@ export class UsersController {
   @Patch(':id')
   @UseGuards(JwtAuthGuard)
   async update(
-    @Req() req: any,
+    @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
     @Body() body: UpdateUserDto,
   ) {
@@ -99,7 +99,7 @@ export class UsersController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)
   async updateRoleStatus(
-    @Req() req: any,
+    @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
     @Body() body: UpdateRoleStatusDto,
   ) {
@@ -128,7 +128,7 @@ export class UsersController {
   @Delete(':id')
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.NO_CONTENT)
-  async remove(@Req() req: any, @Param('id') id: string) {
+  async remove(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     const authUser = req.user;
     const target = await this.usersService.findOne(id);
     // CUSTOMER cannot delete

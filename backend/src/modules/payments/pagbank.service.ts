@@ -5,6 +5,23 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createHash, timingSafeEqual } from 'crypto';
+import { Order, OrderItem, Payment, User } from '@prisma/client';
+
+type OrderForCheckout = Order & { items: OrderItem[]; user: User };
+
+interface PagBankCheckoutResponse {
+  id?: string;
+  transaction_id?: string;
+  transactionId?: string;
+  payment?: { id?: string };
+  links?: { rel?: string; href?: string }[];
+  payment_url?: string;
+  pix?: { qr_code?: string; copy_paste?: string };
+  qr_code?: string;
+  copy_paste?: string;
+  expiration_date?: string;
+  expires_at?: string;
+}
 
 @Injectable()
 export class PagBankService {
@@ -41,7 +58,7 @@ export class PagBankService {
     }
   }
 
-  async createPixCheckout(order: any, payment: any) {
+  async createPixCheckout(order: OrderForCheckout, _payment: Payment) {
     this.ensureConfigured();
 
     if (!order || !Array.isArray(order.items) || order.items.length === 0) {
@@ -77,12 +94,10 @@ export class PagBankService {
         name: order.user?.name ?? 'Cliente Loja',
         email: order.user?.email ?? 'cliente@loja.local',
       },
-      items: (order.items ?? []).map((item: any) => ({
-        name: item.productName || item.product?.name || 'Produto',
-        quantity: Number(item.quantity ?? 1),
-        unit_amount: Math.round(
-          Number(item.price ?? item.unit_price ?? 0) * 100,
-        ),
+      items: order.items.map((item) => ({
+        name: item.productName || 'Produto',
+        quantity: item.quantity,
+        unit_amount: Math.round(Number(item.price) * 100),
       })),
       payment_methods: [{ type: 'PIX' }],
       notification_urls: [
@@ -122,7 +137,7 @@ export class PagBankService {
       );
     }
 
-    const data = await response.json();
+    const data = (await response.json()) as PagBankCheckoutResponse;
     const externalTransactionId =
       data?.id ??
       data?.transaction_id ??
@@ -136,7 +151,7 @@ export class PagBankService {
     }
 
     const checkoutUrl =
-      data?.links?.find((link: any) => link?.rel === 'PAY')?.href ??
+      data?.links?.find((link) => link?.rel === 'PAY')?.href ??
       data?.payment_url ??
       null;
     const pixQrCode = data?.pix?.qr_code ?? data?.qr_code ?? null;
@@ -176,11 +191,11 @@ export class PagBankService {
       );
     }
 
-    return response.json();
+    return (await response.json()) as unknown;
   }
 
   validateWebhookToken(
-    headers: Record<string, any> | undefined,
+    headers: Record<string, string | string[] | undefined> | undefined,
     rawBody: unknown,
   ): boolean {
     const webhookToken = this.getWebhookToken();

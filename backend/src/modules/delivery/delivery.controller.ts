@@ -13,6 +13,10 @@ import {
 } from '@nestjs/common';
 import { UserRole } from '@prisma/client';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import {
+  AuthenticatedRequest,
+  WebhookRequest,
+} from '../../common/types/authenticated-request';
 import { RolesGuard } from '../../common/guards/roles.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
 import { DeliveryQuoteResponse, DeliveryService } from './delivery.service';
@@ -28,7 +32,7 @@ export class DeliveryController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.CUSTOMER)
   quote(
-    @Req() req: any,
+    @Req() req: AuthenticatedRequest,
     @Body(
       new ValidationPipe({
         transform: true,
@@ -48,7 +52,7 @@ export class DeliveryController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.CUSTOMER, UserRole.ADMIN, UserRole.OWNER)
   create(
-    @Req() req: any,
+    @Req() req: AuthenticatedRequest,
     @Body(
       new ValidationPipe({
         transform: true,
@@ -64,28 +68,28 @@ export class DeliveryController {
   @Post(':id/authorize')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
-  authorize(@Req() req: any, @Param('id') id: string) {
+  authorize(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.deliveryService.authorize(req.user, id);
   }
 
   @Get('pending-authorization')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
-  getPendingAuthorization(@Req() req: any) {
+  getPendingAuthorization(@Req() req: AuthenticatedRequest) {
     return this.deliveryService.getPendingAuthorization(req.user);
   }
 
   @Get()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.CUSTOMER, UserRole.ADMIN, UserRole.OWNER)
-  findAll(@Req() req: any) {
+  findAll(@Req() req: AuthenticatedRequest) {
     return this.deliveryService.findAll(req.user);
   }
 
   @Get(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.CUSTOMER, UserRole.ADMIN, UserRole.OWNER)
-  findOne(@Req() req: any, @Param('id') id: string) {
+  findOne(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.deliveryService.findOne(req.user, id);
   }
 
@@ -93,7 +97,7 @@ export class DeliveryController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
   update(
-    @Req() req: any,
+    @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
     @Body(
       new ValidationPipe({
@@ -110,12 +114,12 @@ export class DeliveryController {
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
-  remove(@Req() req: any, @Param('id') id: string) {
+  remove(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.deliveryService.remove(req.user, id);
   }
 
   @Post('webhooks/uber')
-  async uberWebhook(@Req() req: any) {
+  uberWebhook(@Req() req: WebhookRequest) {
     return this.deliveryService.handleUberWebhook(
       req.rawBody ?? req.body,
       req.headers ?? {},
@@ -123,7 +127,7 @@ export class DeliveryController {
   }
 
   @Post('webhooks/ninenine')
-  async ninetyNineWebhook(@Req() req: any) {
+  ninetyNineWebhook(@Req() req: WebhookRequest) {
     return this.deliveryService.handleNinetyNineWebhook(
       req.rawBody ?? req.body,
       req.headers ?? {},

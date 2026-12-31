@@ -57,9 +57,9 @@ describe('AddressesService', () => {
 
   it('should create first SHIPPING address as default when isDefault is not provided', async () => {
     prismaMock.address.count.mockResolvedValue(0);
-    prismaMock.$transaction.mockImplementation(async (args: any) => {
+    prismaMock.$transaction.mockImplementation(async (args: unknown) => {
       if (typeof args === 'function') {
-        return args(prismaMock);
+        return (args as (tx: unknown) => unknown)(prismaMock);
       }
       return args;
     });
@@ -210,7 +210,7 @@ describe('AddressesService', () => {
 
   it('should set an address as default using setDefault endpoint', async () => {
     prismaMock.address.findFirst.mockResolvedValue(addressMock);
-    prismaMock.$transaction.mockImplementation(async (callback: any) =>
+    prismaMock.$transaction.mockImplementation(async (callback: (tx: unknown) => unknown) =>
       callback(prismaMock),
     );
     prismaMock.address.update.mockResolvedValue({

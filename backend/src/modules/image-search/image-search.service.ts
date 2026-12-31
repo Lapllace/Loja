@@ -126,7 +126,7 @@ export class ImageSearchService {
       // Salvar arquivo via UploadsService (método manual)
       const fileName = this.generateFileName(downloaded.extension);
       const filePath = path.join(process.cwd(), 'uploads', fileName);
-      
+
       await fs.writeFile(filePath, downloaded.buffer);
 
       const publicUrl = `/uploads/${fileName}`;

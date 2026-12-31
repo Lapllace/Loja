@@ -10,6 +10,11 @@ import {
 import { Transform } from 'class-transformer';
 import { AddressType } from '@prisma/client';
 
+const transformString =
+  (fn: (value: string) => string) =>
+  ({ value }: { value: unknown }): unknown =>
+    typeof value === 'string' ? fn(value) : value;
+
 const BRAZILIAN_UF =
   /^(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)$/;
 
@@ -27,9 +32,7 @@ export class UpdateAddressDto {
 
   @IsOptional()
   @IsString()
-  @Transform(({ value }) =>
-    typeof value === 'string' ? value.replace(/\D/g, '') : value,
-  )
+  @Transform(transformString((value) => value.replace(/\D/g, '')))
   @Matches(/^\d{8}$/, {
     message: 'zipcode must be a valid Brazilian CEP with 8 digits',
   })
@@ -66,9 +69,7 @@ export class UpdateAddressDto {
 
   @IsOptional()
   @IsString()
-  @Transform(({ value }) =>
-    typeof value === 'string' ? value.toUpperCase().trim() : value,
-  )
+  @Transform(transformString((value) => value.toUpperCase().trim()))
   @Matches(BRAZILIAN_UF, {
     message: 'state must be a valid Brazilian UF',
   })

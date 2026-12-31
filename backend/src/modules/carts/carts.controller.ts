@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import { CartsService } from './carts.service';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { AuthenticatedRequest } from '../../common/types/authenticated-request';
 import { AddCartItemDto } from './dto/add-cart-item.dto';
 import { UpdateCartItemDto } from './dto/update-cart-item.dto';
 
@@ -21,18 +22,18 @@ export class CartsController {
 
   @Get()
   @UseGuards(JwtAuthGuard)
-  async getCart(@Req() req: any) {
+  getCart(@Req() req: AuthenticatedRequest) {
     const userId = req.user?.id;
     return this.cartsService.getCartByUser(userId);
   }
 
   @Post('items')
   @UseGuards(JwtAuthGuard)
-  async addItem(@Req() req: any, @Body() body: AddCartItemDto) {
+  addItem(@Req() req: AuthenticatedRequest, @Body() body: AddCartItemDto) {
     // disallow client-written fields
     const forbidden = ['userId', 'cartId', 'price', 'product'];
     for (const f of forbidden) {
-      if (Object.prototype.hasOwnProperty.call(body as any, f)) {
+      if (Object.prototype.hasOwnProperty.call(body, f)) {
         throw new BadRequestException(`${f} cannot be provided`);
       }
     }
@@ -42,14 +43,14 @@ export class CartsController {
 
   @Patch('items/:productId')
   @UseGuards(JwtAuthGuard)
-  async updateItem(
-    @Req() req: any,
+  updateItem(
+    @Req() req: AuthenticatedRequest,
     @Param('productId') productId: string,
     @Body() body: UpdateCartItemDto,
   ) {
     const forbidden = ['userId', 'cartId', 'product', 'price'];
     for (const f of forbidden) {
-      if (Object.prototype.hasOwnProperty.call(body as any, f)) {
+      if (Object.prototype.hasOwnProperty.call(body, f)) {
         throw new BadRequestException(`${f} cannot be provided`);
       }
     }
@@ -59,14 +60,17 @@ export class CartsController {
 
   @Delete('items/:productId')
   @UseGuards(JwtAuthGuard)
-  async removeItem(@Req() req: any, @Param('productId') productId: string) {
+  removeItem(
+    @Req() req: AuthenticatedRequest,
+    @Param('productId') productId: string,
+  ) {
     const userId = req.user?.id;
     return this.cartsService.removeItem(userId, productId);
   }
 
   @Delete()
   @UseGuards(JwtAuthGuard)
-  async clearCart(@Req() req: any) {
+  clearCart(@Req() req: AuthenticatedRequest) {
     const userId = req.user?.id;
     return this.cartsService.clearCart(userId);
   }

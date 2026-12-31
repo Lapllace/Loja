@@ -13,6 +13,10 @@ import {
 } from '@nestjs/common';
 import { UserRole } from '@prisma/client';
 import { PaymentsService } from './payments.service';
+import {
+  AuthenticatedRequest,
+  WebhookRequest,
+} from '../../common/types/authenticated-request';
 import { CreatePaymentDto } from './dto/create-payment.dto';
 import { UpdatePaymentDto } from './dto/update-payment.dto';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
@@ -27,7 +31,7 @@ export class PaymentsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.CUSTOMER)
   create(
-    @Req() req: any,
+    @Req() req: AuthenticatedRequest,
     @Body(
       new ValidationPipe({
         transform: true,
@@ -47,7 +51,7 @@ export class PaymentsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.CUSTOMER)
   checkout(
-    @Req() req: any,
+    @Req() req: AuthenticatedRequest,
     @Body(
       new ValidationPipe({
         transform: true,
@@ -64,7 +68,7 @@ export class PaymentsController {
   }
 
   @Post('webhooks/pagbank')
-  async pagbankWebhook(@Req() req: any) {
+  pagbankWebhook(@Req() req: WebhookRequest) {
     const rawBody = req.rawBody ?? req.body;
     return this.paymentsService.handlePagBankWebhook(rawBody, req.headers);
   }
@@ -72,14 +76,14 @@ export class PaymentsController {
   @Get()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.CUSTOMER, UserRole.ADMIN, UserRole.OWNER)
-  findAll(@Req() req: any) {
+  findAll(@Req() req: AuthenticatedRequest) {
     return this.paymentsService.findAll(req.user);
   }
 
   @Get(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.CUSTOMER, UserRole.ADMIN, UserRole.OWNER)
-  findOne(@Req() req: any, @Param('id') id: string) {
+  findOne(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     return this.paymentsService.findOne(req.user, id);
   }
 
@@ -87,7 +91,7 @@ export class PaymentsController {
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
   update(
-    @Req() req: any,
+    @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
     @Body(
       new ValidationPipe({
@@ -104,7 +108,7 @@ export class PaymentsController {
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
-  remove(@Req() req: any, @Param('id') id: string) {
+  remove(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     void req;
     void id;
     throw new ForbiddenException(

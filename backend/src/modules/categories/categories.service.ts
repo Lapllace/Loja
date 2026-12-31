@@ -4,6 +4,7 @@ import {
   ConflictException,
   NotFoundException,
 } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { CreateCategoryDto } from './dto/create-category.dto';
 import { UpdateCategoryDto } from './dto/update-category.dto';
@@ -45,15 +46,18 @@ export class CategoriesService {
         },
       });
       return category;
-    } catch (err: any) {
-      if (err.code === 'P2002') {
+    } catch (err) {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
         throw new ConflictException('Category name or slug already in use');
       }
       throw err;
     }
   }
 
-  async findAll() {
+  findAll() {
     return this.prisma.category.findMany({
       orderBy: { name: 'asc' },
       select: {
@@ -129,7 +133,7 @@ export class CategoriesService {
       }
     }
 
-    const updateData: any = {};
+    const updateData: Prisma.CategoryUncheckedUpdateInput = {};
     if (data.name !== undefined) updateData.name = data.name;
     if (data.slug !== undefined) updateData.slug = data.slug;
     if (data.description !== undefined)
@@ -155,11 +159,17 @@ export class CategoriesService {
         },
       });
       return category;
-    } catch (err: any) {
-      if (err.code === 'P2025') {
+    } catch (err) {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2025'
+      ) {
         throw new NotFoundException('Category not found');
       }
-      if (err.code === 'P2002') {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
         throw new ConflictException('Category name or slug already in use');
       }
       throw err;

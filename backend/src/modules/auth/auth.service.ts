@@ -4,6 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import { UserStatus } from '@prisma/client';
 import { UsersService } from '../users/users.service';
 import { OAuth2Client } from 'google-auth-library';
+import { AuthenticatedUser } from '../../common/types/authenticated-request';
 
 @Injectable()
 export class AuthService {
@@ -29,7 +30,7 @@ export class AuthService {
     return this.googleClient;
   }
 
-  async login(user: any) {
+  login(user: AuthenticatedUser) {
     const payload = { sub: user.id, email: user.email, role: user.role };
     const token = this.jwtService.sign(payload);
     return { accessToken: token, user };
@@ -49,9 +50,12 @@ export class AuthService {
     // Sem a variável não há como validar a audiência (`aud`) do token: o que
     // impediria um ID token emitido para outro app de ser aceito aqui.
     const clientId =
-      this.config.get<string>('GOOGLE_CLIENT_ID') ?? process.env.GOOGLE_CLIENT_ID;
+      this.config.get<string>('GOOGLE_CLIENT_ID') ??
+      process.env.GOOGLE_CLIENT_ID;
     if (!clientId) {
-      throw new UnauthorizedException('Google authentication is not configured');
+      throw new UnauthorizedException(
+        'Google authentication is not configured',
+      );
     }
 
     let googleId: string | undefined;
@@ -91,10 +95,15 @@ export class AuthService {
     if (existingUser) {
       this.assertNotBlocked(existingUser.status);
 
-      const linked = await this.usersService.linkGoogleAccount(existingUser.id, googleId);
+      const linked = await this.usersService.linkGoogleAccount(
+        existingUser.id,
+        googleId,
+      );
       if (!linked) {
         // A conta tem outro Google vinculado: não sobrescrevemos o vínculo.
-        throw new UnauthorizedException('Esta conta já está vinculada a outra conta Google');
+        throw new UnauthorizedException(
+          'Esta conta já está vinculada a outra conta Google',
+        );
       }
 
       // Relê para devolver o usuário com o vínculo já persistido.

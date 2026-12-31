@@ -2,9 +2,8 @@ import {
   Injectable,
   ConflictException,
   NotFoundException,
-  BadRequestException,
 } from '@nestjs/common';
-import { UserRole, UserStatus } from '@prisma/client';
+import { Prisma, User, UserRole, UserStatus } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
@@ -43,7 +42,7 @@ export class UsersService {
     }
   }
 
-  private publicUser(user: any) {
+  private publicUser(user: User | null) {
     if (!user) return null;
     const { passwordHash, ...rest } = user;
     return rest;
@@ -52,7 +51,7 @@ export class UsersService {
   async create(data: CreateUserDto & { role?: UserRole }) {
     const { name, email, password, phone, cpf, role } = data;
     const passwordHash = password ? this.hashPassword(password) : '';
-    const createData: any = {
+    const createData: Prisma.UserCreateInput = {
       name,
       email,
       passwordHash,
@@ -76,9 +75,12 @@ export class UsersService {
         },
       });
       return user;
-    } catch (err: any) {
+    } catch (err) {
       // Prisma unique constraint error code
-      if (err.code === 'P2002') {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
         throw new ConflictException('Email already in use');
       }
       throw err;
@@ -123,7 +125,7 @@ export class UsersService {
 
   async update(id: string, data: UpdateUserDto) {
     const { password, email, name, phone, cpf } = data;
-    const updateData: any = {};
+    const updateData: Prisma.UserUpdateInput = {};
     if (name !== undefined) updateData.name = name;
     if (email !== undefined) updateData.email = email;
     if (phone !== undefined) updateData.phone = phone;
@@ -148,11 +150,17 @@ export class UsersService {
         },
       });
       return user;
-    } catch (err: any) {
-      if (err.code === 'P2025') {
+    } catch (err) {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2025'
+      ) {
         throw new NotFoundException('User not found');
       }
-      if (err.code === 'P2002') {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
         throw new ConflictException('Email already in use');
       }
       throw err;
@@ -163,7 +171,7 @@ export class UsersService {
     id: string,
     data: { role?: UserRole; status?: UserStatus },
   ) {
-    const updateData: any = {};
+    const updateData: Prisma.UserUpdateInput = {};
     if (data.role !== undefined) updateData.role = data.role;
     if (data.status !== undefined) updateData.status = data.status;
     try {
@@ -183,11 +191,17 @@ export class UsersService {
         },
       });
       return user;
-    } catch (err: any) {
-      if (err.code === 'P2025') {
+    } catch (err) {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2025'
+      ) {
         throw new NotFoundException('User not found');
       }
-      if (err.code === 'P2002') {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
         throw new ConflictException('Email already in use');
       }
       throw err;
@@ -205,8 +219,11 @@ export class UsersService {
         },
       });
       return user;
-    } catch (err: any) {
-      if (err.code === 'P2025') {
+    } catch (err) {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2025'
+      ) {
         throw new NotFoundException('User not found');
       }
       throw err;
@@ -312,9 +329,12 @@ export class UsersService {
         },
       });
       return user;
-    } catch (err: any) {
+    } catch (err) {
       // Prisma unique constraint error code
-      if (err.code === 'P2002') {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
         throw new ConflictException('Email already in use');
       }
       throw err;

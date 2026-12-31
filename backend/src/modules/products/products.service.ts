@@ -101,15 +101,18 @@ export class ProductsService {
         },
       });
       return product;
-    } catch (err: any) {
-      if (err.code === 'P2002') {
+    } catch (err) {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
         throw new ConflictException('Product sku or slug already in use');
       }
       throw err;
     }
   }
 
-  async findAll(query?: QueryProductDto) {
+  findAll(query?: QueryProductDto) {
     const where: Record<string, unknown> = {};
 
     if (query?.categoryId) {
@@ -459,8 +462,15 @@ export class ProductsService {
               },
               { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
             );
-          } catch (err: any) {
-            if (err?.code !== 'P2034' || attempt === 2) throw err;
+          } catch (err) {
+            if (
+              !(
+                err instanceof Prisma.PrismaClientKnownRequestError &&
+                err.code === 'P2034'
+              ) ||
+              attempt === 2
+            )
+              throw err;
           }
         }
       }
@@ -472,11 +482,17 @@ export class ProductsService {
         select: productSelect,
       });
       return product;
-    } catch (err: any) {
-      if (err.code === 'P2025') {
+    } catch (err) {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2025'
+      ) {
         throw new NotFoundException('Product not found');
       }
-      if (err.code === 'P2002') {
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
         throw new ConflictException('Product sku or slug already in use');
       }
       throw err;

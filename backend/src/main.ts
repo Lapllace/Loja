@@ -3,6 +3,7 @@ import { ValidationPipe } from '@nestjs/common';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import * as express from 'express';
 import { AppModule } from './app.module';
+import { WebhookRequest } from './common/types/authenticated-request';
 import {
   UPLOADS_DIR,
   UPLOADS_URL_PREFIX,
@@ -18,7 +19,7 @@ async function bootstrap() {
       type: 'application/json',
       limit: '1mb',
       verify: (req, _res, buffer) => {
-        (req as any).rawBody = buffer;
+        (req as WebhookRequest).rawBody = buffer;
       },
     }),
   );
@@ -29,7 +30,7 @@ async function bootstrap() {
       type: 'application/json',
       limit: '1mb',
       verify: (req, _res, buffer) => {
-        (req as any).rawBody = buffer;
+        (req as WebhookRequest).rawBody = buffer;
       },
     }),
   );
@@ -49,9 +50,13 @@ async function bootstrap() {
     /^http:\/\/127\.0\.0\.1(:\d+)?$/,
   ];
   if (corsOriginEnv) {
-    corsOriginEnv.split(',').map((o) => o.trim()).filter(Boolean).forEach((o) => {
-      corsOrigins.push(o);
-    });
+    corsOriginEnv
+      .split(',')
+      .map((o) => o.trim())
+      .filter(Boolean)
+      .forEach((o) => {
+        corsOrigins.push(o);
+      });
   }
   app.enableCors({
     origin: corsOrigins,

@@ -6,11 +6,10 @@ import { UnauthorizedException, ForbiddenException } from '@nestjs/common';
 import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
 import { RecaptchaGuard } from '../../common/guards/recaptcha.guard';
 import { UserStatus, UserRole } from '@prisma/client';
+import { AuthenticatedRequest } from '../../common/types/authenticated-request';
 
 describe('AuthController', () => {
   let controller: AuthController;
-  let authService: AuthService;
-  let usersService: UsersService;
 
   const mockUser = {
     id: '1',
@@ -54,8 +53,6 @@ describe('AuthController', () => {
       .compile();
 
     controller = module.get<AuthController>(AuthController);
-    authService = module.get<AuthService>(AuthService);
-    usersService = module.get<UsersService>(UsersService);
   });
 
   it('should be defined', () => {
@@ -79,11 +76,11 @@ describe('AuthController', () => {
         accessToken: 'test-token',
         user: mockUser,
       });
-      expect(usersService.validateCredentials).toHaveBeenCalledWith(
+      expect(mockUsersService.validateCredentials).toHaveBeenCalledWith(
         'test@example.com',
         'password123',
       );
-      expect(authService.login).toHaveBeenCalledWith(mockUser);
+      expect(mockAuthService.login).toHaveBeenCalledWith(mockUser);
     });
 
     it('should throw UnauthorizedException on invalid credentials', async () => {
@@ -147,26 +144,26 @@ describe('AuthController', () => {
         accessToken: 'test-token',
         user: mockUser,
       });
-      expect(usersService.create).toHaveBeenCalledWith({
+      expect(mockUsersService.create).toHaveBeenCalledWith({
         name: 'Test User',
         email: 'test@example.com',
         password: 'password123',
       });
-      expect(authService.login).toHaveBeenCalledWith(mockUser);
+      expect(mockAuthService.login).toHaveBeenCalledWith(mockUser);
     });
   });
 
   describe('me', () => {
-    it('should return user data from request', async () => {
+    it('should return user data from request', () => {
       const req = { user: mockUser };
-      const result = await controller.me(req as any);
+      const result = controller.me(req as unknown as AuthenticatedRequest);
 
       expect(result).toEqual(mockUser);
     });
 
-    it('should not include passwordHash in user data', async () => {
+    it('should not include passwordHash in user data', () => {
       const req = { user: mockUser };
-      const result = await controller.me(req as any);
+      const result = controller.me(req as unknown as AuthenticatedRequest);
 
       expect(result).not.toHaveProperty('passwordHash');
     });

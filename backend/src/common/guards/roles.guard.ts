@@ -2,6 +2,7 @@ import { Injectable, CanActivate, ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { ROLES_KEY } from '../decorators/roles.decorator';
 import { UserRole } from '@prisma/client';
+import { AuthenticatedRequest } from '../types/authenticated-request';
 
 const ROLE_HIERARCHY: Record<UserRole, number> = {
   CUSTOMER: 1,
@@ -20,11 +21,11 @@ export class RolesGuard implements CanActivate {
     ]);
     if (!required || required.length === 0) return true;
 
-    const req = context.switchToHttp().getRequest();
+    const req = context.switchToHttp().getRequest<AuthenticatedRequest>();
     const user = req.user;
     if (!user) return false;
 
-    const userRank = ROLE_HIERARCHY[user.role as UserRole] ?? 0;
+    const userRank = ROLE_HIERARCHY[user.role] ?? 0;
     return required.some((role) => userRank >= (ROLE_HIERARCHY[role] ?? 0));
   }
 }
