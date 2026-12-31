@@ -49,27 +49,21 @@ export class UberDirectService {
     }
   }
 
-  async quoteDelivery(
-    _payload: Record<string, unknown>,
-  ): Promise<DeliveryProviderResult> {
+  quoteDelivery(_payload: Record<string, unknown>): never {
     this.ensureConfigured();
     throw new ServiceUnavailableException(
       'Uber Direct quote flow is not enabled without the official current API contract and valid credentials.',
     );
   }
 
-  async createDelivery(
-    _payload: Record<string, unknown>,
-  ): Promise<DeliveryProviderResult> {
+  createDelivery(_payload: Record<string, unknown>): never {
     this.ensureConfigured();
     throw new ServiceUnavailableException(
       'Uber Direct delivery creation is not enabled without the official current API contract and valid credentials.',
     );
   }
 
-  async getDeliveryStatus(
-    _externalDeliveryId: string,
-  ): Promise<{ externalDeliveryId: string | null }> {
+  getDeliveryStatus(_externalDeliveryId: string): never {
     this.ensureConfigured();
     throw new ServiceUnavailableException(
       'Uber Direct status lookup is not enabled without the official current API contract and valid credentials.',

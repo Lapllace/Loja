@@ -68,7 +68,7 @@ export class PaymentsController {
   }
 
   @Post('webhooks/pagbank')
-  async pagbankWebhook(@Req() req: WebhookRequest) {
+  pagbankWebhook(@Req() req: WebhookRequest) {
     const rawBody = req.rawBody ?? req.body;
     return this.paymentsService.handlePagBankWebhook(rawBody, req.headers);
   }

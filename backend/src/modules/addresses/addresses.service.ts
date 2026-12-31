@@ -72,7 +72,7 @@ export class AddressesService {
     });
   }
 
-  async findAll(userId: string) {
+  findAll(userId: string) {
     return this.prisma.address.findMany({
       where: { userId },
       orderBy: { createdAt: 'asc' },

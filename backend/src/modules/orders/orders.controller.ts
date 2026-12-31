@@ -82,7 +82,7 @@ export class OrdersController {
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
-  async remove(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
+  remove(@Req() req: AuthenticatedRequest, @Param('id') id: string) {
     void req;
     void id;
     throw new ForbiddenException(

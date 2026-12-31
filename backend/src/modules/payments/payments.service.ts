@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import {
   DeliveryStatus,
+  OrderOrigin,
   OrderStatus,
   PaymentMethod,
   PaymentSource,
@@ -338,7 +339,7 @@ export class PaymentsService {
       throw new BadRequestException('Only PIX online payment is available in this stage.');
     }
 
-    if (order.origin !== 'ONLINE') {
+    if (order.origin !== OrderOrigin.ONLINE) {
       throw new BadRequestException('Only ONLINE orders can use PagBank');
     }
 
@@ -491,7 +492,7 @@ export class PaymentsService {
     return this.serializePayment(updated);
   }
 
-  async remove(user: AuthenticatedUser, id: string) {
+  remove(user: AuthenticatedUser, id: string): never {
     void user;
     void id;
     throw new ForbiddenException('Payments are historical records and cannot be deleted.');

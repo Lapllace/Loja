@@ -22,14 +22,14 @@ export class CartsController {
 
   @Get()
   @UseGuards(JwtAuthGuard)
-  async getCart(@Req() req: AuthenticatedRequest) {
+  getCart(@Req() req: AuthenticatedRequest) {
     const userId = req.user?.id;
     return this.cartsService.getCartByUser(userId);
   }
 
   @Post('items')
   @UseGuards(JwtAuthGuard)
-  async addItem(@Req() req: AuthenticatedRequest, @Body() body: AddCartItemDto) {
+  addItem(@Req() req: AuthenticatedRequest, @Body() body: AddCartItemDto) {
     // disallow client-written fields
     const forbidden = ['userId', 'cartId', 'price', 'product'];
     for (const f of forbidden) {
@@ -43,7 +43,7 @@ export class CartsController {
 
   @Patch('items/:productId')
   @UseGuards(JwtAuthGuard)
-  async updateItem(
+  updateItem(
     @Req() req: AuthenticatedRequest,
     @Param('productId') productId: string,
     @Body() body: UpdateCartItemDto,
@@ -60,14 +60,14 @@ export class CartsController {
 
   @Delete('items/:productId')
   @UseGuards(JwtAuthGuard)
-  async removeItem(@Req() req: AuthenticatedRequest, @Param('productId') productId: string) {
+  removeItem(@Req() req: AuthenticatedRequest, @Param('productId') productId: string) {
     const userId = req.user?.id;
     return this.cartsService.removeItem(userId, productId);
   }
 
   @Delete()
   @UseGuards(JwtAuthGuard)
-  async clearCart(@Req() req: AuthenticatedRequest) {
+  clearCart(@Req() req: AuthenticatedRequest) {
     const userId = req.user?.id;
     return this.cartsService.clearCart(userId);
   }

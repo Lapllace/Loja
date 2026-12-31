@@ -30,7 +30,7 @@ export class AuthService {
     return this.googleClient;
   }
 
-  async login(user: AuthenticatedUser) {
+  login(user: AuthenticatedUser) {
     const payload = { sub: user.id, email: user.email, role: user.role };
     const token = this.jwtService.sign(payload);
     return { accessToken: token, user };

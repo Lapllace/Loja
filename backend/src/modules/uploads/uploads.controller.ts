@@ -24,7 +24,7 @@ export class UploadsController {
   @Post()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
-  async create(
+  create(
     @Param('productId') productId: string,
     @Body() body: CreateProductImageDto,
   ) {
@@ -42,14 +42,14 @@ export class UploadsController {
   }
 
   @Get()
-  async findAll(@Param('productId') productId: string) {
+  findAll(@Param('productId') productId: string) {
     return this.uploadsService.findAll(productId);
   }
 
   @Patch(':imageId')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
-  async update(
+  update(
     @Param('productId') productId: string,
     @Param('imageId') imageId: string,
     @Body() body: UpdateProductImageDto,
@@ -69,7 +69,7 @@ export class UploadsController {
   @Delete(':imageId')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN, UserRole.OWNER)
-  async remove(
+  remove(
     @Param('productId') productId: string,
     @Param('imageId') imageId: string,
   ) {

@@ -732,7 +732,7 @@ export class DeliveryService {
     return this.prisma.delivery.update({ where: { id }, data: updateData });
   }
 
-  async remove(user: DeliveryUser, id: string) {
+  remove(user: DeliveryUser, id: string): never {
     void user;
     void id;
     throw new ForbiddenException(

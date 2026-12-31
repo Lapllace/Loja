@@ -135,7 +135,7 @@ export class ProductsController {
   @UseInterceptors(
     FileFieldsInterceptor(PRODUCT_IMAGE_FIELDS, productImageMulterOptions),
   )
-  async create(
+  create(
     @Body() body: Record<string, unknown>,
     @UploadedFiles()
     uploaded?: { image?: Express.Multer.File[]; images?: Express.Multer.File[] },
@@ -153,17 +153,17 @@ export class ProductsController {
   }
 
   @Get('slug/:slug')
-  async findBySlug(@Param('slug') slug: string) {
+  findBySlug(@Param('slug') slug: string) {
     return this.productsService.findBySlug(slug);
   }
 
   @Get()
-  async findAll(@Query() query: QueryProductDto) {
+  findAll(@Query() query: QueryProductDto) {
     return this.productsService.findAll(query);
   }
 
   @Get(':id')
-  async findOne(@Param('id') id: string) {
+  findOne(@Param('id') id: string) {
     return this.productsService.findOne(id);
   }
 
@@ -174,7 +174,7 @@ export class ProductsController {
   @UseInterceptors(
     FileFieldsInterceptor(PRODUCT_IMAGE_FIELDS, productImageMulterOptions),
   )
-  async update(
+  update(
     @Req() req: AuthenticatedRequest,
     @Param('id') id: string,
     @Body() body: Record<string, unknown>,
@@ -198,7 +198,7 @@ export class ProductsController {
   @Delete(':id')
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)
-  async remove(@Param('id') id: string) {
+  remove(@Param('id') id: string) {
     return this.productsService.remove(id);
   }
 }

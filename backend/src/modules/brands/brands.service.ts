@@ -47,7 +47,7 @@ export class BrandsService {
     }
   }
 
-  async findAll() {
+  findAll() {
     return this.prisma.brand.findMany({
       orderBy: { name: 'asc' },
       select: {

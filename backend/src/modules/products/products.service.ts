@@ -112,7 +112,7 @@ export class ProductsService {
     }
   }
 
-  async findAll(query?: QueryProductDto) {
+  findAll(query?: QueryProductDto) {
     const where: Record<string, unknown> = {};
 
     if (query?.categoryId) {

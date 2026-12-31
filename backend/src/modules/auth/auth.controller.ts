@@ -59,13 +59,13 @@ export class AuthController {
   @Throttle({ default: { ttl: 60000, limit: 10 } })
   @UseGuards(RecaptchaGuard)
   @RecaptchaAction('login')
-  async googleAuth(@Body() body: GoogleAuthDto) {
+  googleAuth(@Body() body: GoogleAuthDto) {
     return this.authService.googleAuth(body.idToken);
   }
 
   @Get('me')
   @UseGuards(JwtAuthGuard)
-  async me(@Request() req: AuthenticatedRequest) {
+  me(@Request() req: AuthenticatedRequest) {
     // O usuário já é validado pelo JwtAuthGuard e está em req.user
     // JwtStrategy já usa UsersService.findOne que não retorna passwordHash
     return req.user;

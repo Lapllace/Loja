@@ -119,7 +119,7 @@ export class DeliveryController {
   }
 
   @Post('webhooks/uber')
-  async uberWebhook(@Req() req: WebhookRequest) {
+  uberWebhook(@Req() req: WebhookRequest) {
     return this.deliveryService.handleUberWebhook(
       req.rawBody ?? req.body,
       req.headers ?? {},
@@ -127,7 +127,7 @@ export class DeliveryController {
   }
 
   @Post('webhooks/ninenine')
-  async ninetyNineWebhook(@Req() req: WebhookRequest) {
+  ninetyNineWebhook(@Req() req: WebhookRequest) {
     return this.deliveryService.handleNinetyNineWebhook(
       req.rawBody ?? req.body,
       req.headers ?? {},

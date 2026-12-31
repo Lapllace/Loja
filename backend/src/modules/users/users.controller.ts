@@ -46,7 +46,7 @@ export class UsersController {
   @Get()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(UserRole.ADMIN)
-  async findAll() {
+  findAll() {
     return this.usersService.findAll();
   }
 
