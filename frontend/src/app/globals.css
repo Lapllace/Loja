@@ -1,38 +1,42 @@
 @import "tailwindcss";
 
 /*
- * TOKENS DA IDENTIDADE VISUAL — Gil Imports
- * Direção atual: superfícies claras, azul profundo e azul elétrico.
- * A paleta preto/dourado anterior foi substituída apenas nos tokens; a marca,
- * as rotas e todos os dados continuam os mesmos.
+ * TOKENS DA IDENTIDADE VISUAL — MasFeiraTem
+ * Cores da bandeira de Feira de Santana: verde, dourado e vermelho.
+ * Verde = cor principal/ação; dourado = destaque; vermelho = parcimônia
+ * (preço, promoção e erro). Fundo claro e quente, texto escuro legível.
  */
 :root {
   /* Marca */
-  --ink: #0a1f44;            /* Azul profundo (navbar, rodapé, hero) */
-  --ink-dark: #06152f;
-  --accent: #1d4ed8;         /* Azul elétrico (ações e links) */
-  --accent-dark: #1e3a8a;
-  --accent-bright: #3b82f6;  /* Azul claro para gradientes e detalhes */
-  --accent-soft: #e8f0ff;    /* Fundo azulado suave */
+  --ink: #0b3d2e;            /* Verde profundo (navbar, rodapé, hero) */
+  --ink-dark: #062a20;
+  --accent: #0b6b45;         /* Verde principal (ações e links) */
+  --accent-dark: #084c31;
+  --accent-bright: #c9a227;  /* Dourado para destaques sobre verde */
+  --accent-soft: #e6f2ea;    /* Fundo esverdeado suave */
+  --gold: #c9a227;           /* Dourado da bandeira (destaque) */
+  --gold-dark: #8a6d14;      /* Dourado legível sobre fundo claro */
+  --gold-soft: #f7eed3;      /* Fundo dourado suave */
+  --brand-red: #b42318;      /* Vermelho da bandeira (preço/promoção/erro) */
 
   /* Texto sobre azul */
   --primary-contrast: #ffffff;
 
   /* Cores neutras */
-  --background: #f7f9fd;     /* Off-white azulado */
-  --foreground: #0b1b33;
-  --muted: #eef3fa;          /* Cinza-azulado claro */
-  --muted-foreground: #5a6b85;
-  --secondary: #24406c;
-  --border: #dde6f2;
+  --background: #faf8f2;     /* Off-white quente */
+  --foreground: #17231c;
+  --muted: #eef3ee;          /* Cinza-esverdeado claro */
+  --muted-foreground: #4f6156;
+  --secondary: #2e5b47;
+  --border: #dce5dc;
 
   /* --- Fundação visual (Design System) --- */
   --card: #ffffff;
-  --card-foreground: #0b1b33;
+  --card-foreground: #17231c;
   --popover: #ffffff;
-  --popover-foreground: #0b1b33;
-  --input: #c9d6e8;
-  --ring: #1d4ed8;
+  --popover-foreground: #17231c;
+  --input: #b9cbbd;
+  --ring: #0b6b45;
 
   /* Escala de raio — superfícies modernas e consistentes */
   --radius: 0.875rem;
@@ -43,41 +47,45 @@
   --radius-2xl: calc(var(--radius) * 1.75);
 
   /* Compatibilidade (referências antigas) */
-  --primary: #0a1f44;
-  --primary-dark: #06152f;
-  --primary-light: #24406c;
-  --secondary-dark: #142c52;
-  --secondary-light: #4a6488;
+  --primary: #0b3d2e;
+  --primary-dark: #062a20;
+  --primary-light: #2e5b47;
+  --secondary-dark: #1d4033;
+  --secondary-light: #5c7d6c;
 
   /* Cores de status */
-  --success: #12805c;
+  --success: #0b6b45;
   --warning: #b45309;
-  --error: #dc2626;
+  --error: #b42318;
 
   /* Tipografia — system stack, sem dependência externa */
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .dark {
-  --background: #071326;
-  --foreground: #edf3ff;
-  --muted: #0e2038;
-  --muted-foreground: #9fb2cc;
-  --secondary: #c9d6ea;
-  --border: #1d3350;
-  --card: #0b1b30;
-  --card-foreground: #edf3ff;
-  --popover: #0b1b30;
-  --popover-foreground: #edf3ff;
-  --input: #29425f;
-  --ring: #60a5fa;
-  --accent: #2563eb;
-  --accent-dark: #1d4ed8;
-  --accent-bright: #60a5fa;
-  --accent-soft: #12294a;
-  --primary: #edf3ff;
-  --primary-dark: #c9d6ea;
-  --primary-light: #9fb2cc;
+  --background: #071a13;
+  --foreground: #edf5ef;
+  --muted: #0e2a1f;
+  --muted-foreground: #a7bcae;
+  --secondary: #cfe3d6;
+  --border: #1e4032;
+  --card: #0a241a;
+  --card-foreground: #edf5ef;
+  --popover: #0a241a;
+  --popover-foreground: #edf5ef;
+  --input: #2c5240;
+  --ring: #d9b64a;
+  --accent: #0e7a4f;
+  --accent-dark: #0b6b45;
+  --accent-bright: #d9b64a;
+  --accent-soft: #123527;
+  --gold: #d9b64a;
+  --gold-dark: #d9b64a;
+  --gold-soft: #2a2410;
+  --brand-red: #f97066;
+  --primary: #edf5ef;
+  --primary-dark: #cfe3d6;
+  --primary-light: #a7bcae;
   --primary-contrast: #ffffff;
 }
 
@@ -88,6 +96,10 @@
   --color-accent-dark: var(--accent-dark);
   --color-accent-bright: var(--accent-bright);
   --color-accent-soft: var(--accent-soft);
+  --color-gold: var(--gold);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-soft: var(--gold-soft);
+  --color-brand-red: var(--brand-red);
   --color-primary-contrast: var(--primary-contrast);
   --color-primary: var(--primary);
   --color-primary-dark: var(--primary-dark);
@@ -190,7 +202,7 @@ h6 {
   }
 
   /* Compatibilidade: botões legados usam bg-accent + text-ink.
-     Com o novo azul elétrico, o contraste correto é texto branco. */
+     Com o verde principal, o contraste correto é texto branco. */
   .bg-accent.text-ink {
     color: #ffffff;
   }

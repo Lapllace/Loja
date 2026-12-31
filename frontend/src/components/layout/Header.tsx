@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Category } from '@/lib/types';
 import { SearchBar } from '@/components/ui/SearchBar';
@@ -124,21 +123,16 @@ export function Header({ categories }: HeaderProps) {
   return (
     <header
       className={`sticky top-0 z-50 border-b border-border/80 bg-background/90 backdrop-blur-xl transition-shadow duration-200 ${
-        scrolled ? 'shadow-[0_12px_30px_-22px_rgba(10,31,68,0.45)]' : ''
+        scrolled ? 'shadow-[0_12px_30px_-22px_rgba(11,61,46,0.45)]' : ''
       }`}
     >
       <div className="container-custom">
         {/* Barra principal */}
         <div className="flex h-16 items-center gap-3 sm:h-[72px] sm:gap-5">
-          <Link href="/" className="flex shrink-0 items-center" aria-label="Gil Imports — página inicial">
-            <Image
-              src="/branding/logo.jpg"
-              alt="Gil Imports"
-              width={150}
-              height={150}
-              className="h-10 w-auto object-contain sm:h-11"
-              priority
-            />
+          <Link href="/" className="flex shrink-0 items-center" aria-label="MasFeiraTem — página inicial">
+            <span className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
+              Mas<span className="text-accent">Feira</span><span className="text-gold-dark">Tem</span>
+            </span>
           </Link>
 
           {/* Busca — desktop */}
@@ -302,14 +296,10 @@ export function Header({ categories }: HeaderProps) {
             className="absolute inset-y-0 right-0 flex w-[min(92vw,26rem)] flex-col bg-background shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
-              <Link href="/" onClick={closeMenu} className="flex items-center" aria-label="Gil Imports — página inicial">
-                <Image
-                  src="/branding/logo.jpg"
-                  alt="Gil Imports"
-                  width={150}
-                  height={150}
-                  className="h-10 w-auto object-contain"
-                />
+              <Link href="/" onClick={closeMenu} className="flex items-center" aria-label="MasFeiraTem — página inicial">
+                <span className="text-xl font-extrabold tracking-tight text-foreground sm:text-2xl">
+              Mas<span className="text-accent">Feira</span><span className="text-gold-dark">Tem</span>
+            </span>
               </Link>
               <button
                 type="button"

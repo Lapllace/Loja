@@ -11,19 +11,19 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3001";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Gil Imports — Produtos importados",
-    template: "%s | Gil Imports",
+    default: "MasFeiraTem — Lojas de Feira de Santana num lugar só",
+    template: "%s | MasFeiraTem",
   },
   description:
-    "Acessórios para celular, fones, caixas de som, smartwatches, garrafas térmicas e perfumes árabes importados.",
-  keywords: ["produtos importados", "acessórios para celular", "perfumes árabes", "smartwatch", "garrafas térmicas"],
+    "Compre das lojas de Feira de Santana num lugar só: roupas, acessórios, eletrônicos e muito mais, com entrega na cidade ou retirada na loja.",
+  keywords: ["Feira de Santana", "lojas de Feira de Santana", "marketplace local", "compre de quem é daqui", "MasFeiraTem"],
   icons: {
-    icon: "/branding/logo.jpg",
+    icon: "/branding/logo.svg",
   },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    siteName: "Gil Imports",
+    siteName: "MasFeiraTem",
   },
   robots: {
     index: true,
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a1f44",
+  themeColor: "#0b3d2e",
   width: "device-width",
   initialScale: 1,
 };

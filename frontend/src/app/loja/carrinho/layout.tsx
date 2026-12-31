@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Meu carrinho',
-  description: 'Revise os itens do seu carrinho e finalize sua compra na Gil Imports.',
+  description: 'Revise os itens do seu carrinho e finalize sua compra no MasFeiraTem.',
   alternates: { canonical: '/loja/carrinho' },
 };
 

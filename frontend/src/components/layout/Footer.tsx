@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import { Category } from '@/lib/types';
 
 interface FooterProps {
@@ -19,18 +18,12 @@ export function Footer({ categories }: FooterProps) {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.1fr]">
           {/* Marca */}
           <div>
-            <div className="inline-flex rounded-2xl bg-white p-2.5">
-              <Image
-                src="/branding/logo.jpg"
-                alt="Gil Imports"
-                width={150}
-                height={150}
-                className="h-10 w-auto object-contain"
-              />
-            </div>
+            <p className="text-2xl font-extrabold tracking-tight text-white">
+              Mas<span className="text-accent-bright">Feira</span>Tem
+            </p>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/70">
-              Produtos importados selecionados: acessórios para celular, fones, caixas de som,
-              smartwatches, garrafas térmicas e perfumes árabes.
+              Lojas de Feira de Santana num lugar só: compre de quem é daqui, com entrega
+              na cidade ou retirada na loja.
             </p>
             <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-medium text-white/80">
               <svg className="size-4 text-accent-bright" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -92,7 +85,7 @@ export function Footer({ categories }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="https://wa.me/?text=Ol%C3%A1%20Gil%20Imports"
+                  href="https://wa.me/?text=Ol%C3%A1%20MasFeiraTem"
                   target="_blank"
                   rel="noreferrer"
                   className="text-white/70 transition-colors hover:text-white"
@@ -133,8 +126,8 @@ export function Footer({ categories }: FooterProps) {
 
         {/* Barra inferior */}
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-sm text-white/50 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} Gil Imports. Todos os direitos reservados.</p>
-          <p className="text-white/40">Produtos importados selecionados</p>
+          <p>&copy; {new Date().getFullYear()} MasFeiraTem. Todos os direitos reservados.</p>
+          <p className="text-white/40">Feira de Santana — BA</p>
         </div>
       </div>
     </footer>
