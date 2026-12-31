@@ -53,7 +53,9 @@ export class AuthService {
       this.config.get<string>('GOOGLE_CLIENT_ID') ??
       process.env.GOOGLE_CLIENT_ID;
     if (!clientId) {
-      throw new UnauthorizedException('Google authentication is not configured');
+      throw new UnauthorizedException(
+        'Google authentication is not configured',
+      );
     }
 
     let googleId: string | undefined;
