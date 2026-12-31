@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['eslint.config.mjs', 'src/modules/addresses/**', 'src/modules/brands/**', 'src/modules/carts/**', 'src/modules/categories/**', 'src/modules/delivery/**', 'src/modules/image-search/**', 'src/modules/notifications/**', 'src/modules/orders/**', 'src/modules/payments/**', 'src/modules/products/**', 'src/modules/shipping/**', 'src/modules/uploads/**', 'src/modules/users/**', 'test/**'], // DIAGNOSTICO TEMPORARIO // DIAGNOSTICO TEMPORARIO // DIAGNOSTICO TEMPORARIO
+    ignores: ['eslint.config.mjs', 'src/modules/addresses/**', 'src/modules/auth/**', 'src/modules/categories/**', 'src/modules/delivery/**', 'src/modules/image-search/**', 'src/modules/notifications/**', 'src/modules/orders/**', 'src/modules/payments/**', 'src/modules/products/**', 'src/modules/shipping/**', 'src/modules/uploads/**', 'src/modules/users/**', 'test/**'], // DIAGNOSTICO TEMPORARIO // DIAGNOSTICO TEMPORARIO // DIAGNOSTICO TEMPORARIO // DIAGNOSTICO TEMPORARIO
   },
   eslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
